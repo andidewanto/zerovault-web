@@ -71,8 +71,8 @@
   <h2>Coba tanyakan ini ke asistenmu</h2>
   <dl class="fungsi">
     <div><dt>“Folder proyek undangan ada di mana?”</dt><dd>ZeroVault mengenali proyek dari folder, repo git, serta riwayat Claude Code, Codex, Kilo, dan Cursor. Jawabannya memuat lokasi, teknologi, dan tanggal terakhir dikerjakan.</dd></div>
-    <div><dt>“Catat progres hari ini.”</dt><dd>Asisten menulis ringkasan, progres, atau langkah berikutnya di proyek yang tepat. Kamu bisa mengubah dan menghapusnya.</dd></div>
-    <div><dt>“Baca aturan kerjaku dulu.”</dt><dd>SkillAI menyimpan satu instruksi untuk semua asisten. AI boleh mengusulkan perubahan, tetapi baru berlaku setelah kamu setujui.</dd></div>
+    <div><dt>“Catat progres hari ini.”</dt><dd>Asisten menulis ringkasan, progres, atau langkah berikutnya di proyek yang tepat. Kalau asisten mengubah atau menghapus catatan, isi lamanya tersimpan dan bisa kamu lihat lagi.</dd></div>
+    <div><dt>“Baca aturan kerjaku dulu.”</dt><dd>SkillAI menyimpan satu instruksi untuk semua asisten. AI boleh mengusulkan perubahan, tetapi baru berlaku setelah kamu setujui. Ada contoh yang tinggal kamu sesuaikan.</dd></div>
     <div><dt>“Pernah simpan library untuk PDF?”</dt><dd>Library menampung repo, tool, dan referensi yang pernah kamu anggap berguna.</dd></div>
     <div><dt>“Simpan ide ini, belum mau kukerjakan.”</dt><dd>Ideas menyimpan gagasan beserta teknologi yang terpikir, terpisah dari proyek yang sudah jalan.</dd></div>
   </dl>
@@ -97,6 +97,9 @@
     <div>
       <h2>Unduh ZeroVault</h2>
       <p class="besar">Masukkan kata sandi dari grup WhatsApp tempat tautan ini dibagikan.</p>
+      <p class="kecil" id="info"></p>
+    </div>
+    <div>
       <form id="buka">
         <label for="sandi">Kata sandi unduhan</label>
         <div class="isian">
@@ -106,14 +109,8 @@
         <button class="tombol" type="submit">Buka dan unduh</button>
         <p id="status" role="status"></p>
       </form>
-      <p class="kecil" id="info"></p>
       <p class="kecil ponsel">ZeroVault dipasang di komputer. Kalau kamu membaca ini di ponsel, buka tautannya dari komputer.</p>
     </div>
-    <svg class="pintu" viewBox="0 0 320 320" aria-hidden="true">
-      <circle cx="160" cy="160" r="150" class="p1"/><circle cx="160" cy="160" r="118" class="p2"/>
-      <g class="putar"><circle cx="160" cy="160" r="104" class="skala"/><path class="tuas" d="M160 82v156M92.500 121l135 78M92.500 199l135-78"/><circle cx="160" cy="82" r="11"/><circle cx="160" cy="238" r="11"/><circle cx="92.500" cy="121" r="11"/><circle cx="227.500" cy="199" r="11"/><circle cx="92.500" cy="199" r="11"/><circle cx="227.500" cy="121" r="11"/></g>
-      <image href="logo.png" x="122" y="122" width="76" height="76"/>
-    </svg>
   </div>
 </section>
 
@@ -157,7 +154,7 @@
     <li>
       <h3>Minta asisten rajin mencatat</h3>
       <p>Tempel instruksi ini ke <code>CLAUDE.md</code>, <code>AGENTS.md</code>, atau kolom instruksi di aplikasi asistenmu:</p>
-      <pre class="teks"><code>Di awal pekerjaan proyek, baca get_skillai dan cari proyeknya di ZeroVault (search, lalu fetch). Setelah satu pekerjaan selesai, tambahkan catatan progres dengan add_note: apa yang dikerjakan, alasannya, lokasinya, dan apa yang belum diperiksa. Jangan pernah mencatat kata sandi atau token.</code></pre>
+      <pre class="teks"><code>Di awal percakapan, panggil get_context dari ZeroVault dengan folder kerja saat ini, lalu ikuti instruksinya. Setelah satu pekerjaan selesai, tambahkan catatan progres dengan add_note: apa yang dikerjakan, alasannya, lokasinya, dan apa yang belum diperiksa. Jangan pernah mencatat kata sandi atau token.</code></pre>
     </li>
   </ol>
 </section>

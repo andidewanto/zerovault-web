@@ -41,7 +41,6 @@ lihat.onclick = () => {
 };
 form.onsubmit = async (e) => {
   e.preventDefault();
-  document.body.classList.remove('terbuka');
   if (!crypto.subtle) { status.textContent = 'Browser ini tidak bisa membuka file terkunci. Buka tautan ini di Chrome, Edge, Firefox, atau Safari terbaru.'; return; }
   kirim.disabled = true; status.textContent = 'Mengambil file…';
   try {
@@ -54,7 +53,6 @@ form.onsubmit = async (e) => {
     let zip;
     try { zip = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: isi.slice(16, 28) }, kunci, isi.slice(28)); }
     catch { status.textContent = 'Kata sandi salah. Cek huruf besar, tanda baca, dan spasinya, lalu coba lagi.'; sandi.focus(); sandi.select(); return; }
-    document.body.classList.add('terbuka');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([zip], { type: 'application/zip' })); a.download = 'zerovault.zip';
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
