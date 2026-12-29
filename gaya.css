@@ -2,13 +2,14 @@
 @media(prefers-color-scheme:dark){:root{--bg:#0c0e13;--kartu:#14171f;--tinta:#e8eaf0;--redup:#939bad;--garis:#262b37;--garis2:#3a4151;--aksen:#818cf8;--aksen2:#a5b0ff;--diaksen:#0c0e13;--pita:#1f1c57;--pita2:#15133f;--kode:#1d212c}}
 *{box-sizing:border-box;margin:0}
 html{font-size:75%;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--tinta);font:13.5px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-wrap:break-word}
+body{background:var(--bg);color:var(--tinta);font:350 18px/1.6 "Atkinson Hyperlegible Next",system-ui,sans-serif;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+b{font-weight:inherit}.jawab b{color:var(--redup)}
 a{color:inherit;text-underline-offset:.2em}
 :focus-visible{outline:3px solid var(--aksen);outline-offset:3px;border-radius:4px}
 h1,h2,h3{font-family:var(--judul);line-height:1.08;text-wrap:balance}
 h1{font-size:clamp(2.5rem,4.2vw,4.6rem);font-weight:800;letter-spacing:-.025em}
 h2{font-size:clamp(2rem,3vw,3rem);font-weight:800;letter-spacing:-.015em}
-h3{font-size:1.4rem;font-weight:600}
+h3{font-size:20px;font-weight:600}
 code{font:.88em ui-monospace,SFMono-Regular,Consolas,monospace}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -17,16 +18,16 @@ button{cursor:pointer}
 .atas{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px}
 .merek{display:flex;align-items:center;gap:10px;font:800 1.35rem var(--judul);text-decoration:none}
 nav{display:flex;gap:26px}nav a{text-decoration:none;padding-block:10px}nav a:hover{text-decoration:underline}
-.besar{font-size:1.18rem;max-width:34em}
-.kecil{font-size:.95rem;color:var(--redup)}
+.besar{font-size:19px;max-width:34em}
+.kecil{font-size:15px;color:var(--redup)}
 .pembuka{padding-block:48px 112px}
 .pembuka h1{max-width:15em}
 .samping{margin-top:28px}
 .aksi{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin:32px 0 16px}
-.tombol{display:inline-block;background:var(--aksen);color:var(--diaksen);border:0;border-radius:10px;padding:11px 18px;font:600 1.1rem var(--judul);text-decoration:none}
+.tombol{display:inline-block;background:var(--aksen);color:var(--diaksen);border:0;border-radius:10px;padding:11px 18px;font:600 17px var(--judul);text-decoration:none}
 .tombol:hover{background:var(--aksen2)}
 .layar img{display:block;width:100%;height:auto;border:1px solid var(--garis2);border-radius:14px;box-shadow:0 24px 60px -28px rgb(55 48 163/.45)}
-.layar figcaption{font-size:.95rem;color:var(--redup);margin-top:14px}
+.layar figcaption{font-size:15px;color:var(--redup);margin-top:14px}
 .pembuka .layar{margin-top:60px}
 .serah{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center;padding-bottom:112px}
 .obrolan{margin-top:34px}
@@ -40,7 +41,7 @@ section[id]{scroll-margin-top:24px}
 #pasang{padding-top:96px}
 .fungsi{margin-top:34px;border-top:1.5px solid var(--garis2)}
 .fungsi div{display:grid;grid-template-columns:.85fr 1.15fr;gap:10px 48px;padding-block:24px;border-bottom:1.5px solid var(--garis)}
-.fungsi dt{font:600 1.45rem/1.25 var(--judul)}
+.fungsi dt{font:600 20px/1.25 var(--judul)}
 .fungsi dd{max-width:36em}
 .alasan{margin-top:48px}
 .alur{border:1px solid var(--garis);list-style:none;padding:0;margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);background:var(--kartu);border-radius:22px}
@@ -54,7 +55,7 @@ section[id]{scroll-margin-top:24px}
 .brankas .besar{margin-top:16px}
 .brankas :focus-visible{outline-color:var(--muda)}
 form{max-width:400px}
-label{display:block;margin-bottom:8px;font-weight:700}
+label{display:block;margin-bottom:8px}
 .isian{display:flex;background:#fff;color:#14171f;border-radius:10px;margin-bottom:12px}
 .isian input{flex:1;min-width:0;background:none;border:0;padding:14px 16px;border-radius:10px}
 .lihat{background:none;border:0;padding:0 18px;text-decoration:underline;text-underline-offset:.2em}
@@ -81,11 +82,11 @@ footer{padding-block:28px 44px;color:var(--redup)}
   .alur{grid-template-columns:1fr}.alur li+li{padding-top:18px}.alur li+li::before{left:32px;top:-10px;rotate:135deg}
   #fungsi,#cara-kerja,.uji{padding-bottom:80px}
 }
-@media(max-width:560px){body{font-size:12.75px}.baris pre{white-space:pre-wrap;padding:12px 14px}.baris button{min-width:80px;padding-inline:12px}nav a:not(:last-child){display:none}.langkah li{padding-left:42px}.langkah li::before{font-size:2.1rem;top:17px}}
+@media(max-width:560px){body{font-size:17px}.baris pre{white-space:pre-wrap;padding:12px 14px}.baris button{min-width:80px;padding-inline:12px}nav a:not(:last-child){display:none}.langkah li{padding-left:42px}.langkah li::before{font-size:2.1rem;top:17px}}
 @media(pointer:coarse) and (max-width:820px){.ponsel{display:block}}
-@media(prefers-reduced-motion:reduce){html{font-size:75%;scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .uji h3{margin-top:30px}
 p,dd,li{text-wrap:pretty}
 .baris .teks{white-space:pre-wrap;line-height:1.5}
 @media(max-width:560px){.pembuka .layar img{aspect-ratio:1/1.05;object-fit:cover;object-position:0 0}}
-@media(pointer:coarse){.isian input{font-size:16px}.tombol,.baris button{min-height:44px}nav a{padding-block:13px}}
+@media(pointer:coarse){.tombol,.baris button{min-height:44px}nav a{padding-block:13px}}
