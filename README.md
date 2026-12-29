@@ -9,3 +9,9 @@ Memperbarui unduhan setelah ada commit baru di ZeroVault:
 ```
 node buat-unduhan.mjs ../zerovault
 ```
+
+Setelah mengubah `gaya.css` atau `halaman.js`, supaya browser tidak memakai salinan lama:
+
+```
+node versi.mjs
+```
