@@ -40,7 +40,7 @@ nav{display:flex;gap:26px}nav a{text-decoration:none;padding-block:10px}nav a:ho
 section[id]{scroll-margin-top:24px}
 #pasang{padding-top:96px}
 .fungsi{margin-top:34px;border-top:1.5px solid var(--garis2)}
-.fungsi div{display:grid;grid-template-columns:.85fr 1.15fr;gap:10px 48px;padding-block:24px;border-bottom:1.5px solid var(--garis)}
+.fungsi>div{display:grid;grid-template-columns:.85fr 1.15fr;gap:10px 48px;padding-block:24px;border-bottom:1.5px solid var(--garis)}
 .fungsi dt{font:600 20px/1.25 var(--judul)}
 .fungsi dd{max-width:36em}
 .alasan{margin-top:48px}
@@ -78,7 +78,7 @@ form .tombol:hover{background:#fff}form .tombol:disabled{opacity:.65;cursor:wait
 footer{padding-block:28px 44px;color:var(--redup)}
 @media(max-width:820px){
   .serah,.brankas .lebar{grid-template-columns:1fr;gap:44px}.pembuka{padding-block:24px 80px}.serah{padding-bottom:88px}.pembuka .layar{margin-top:44px}
-  .fungsi div{grid-template-columns:1fr}
+  .fungsi>div{grid-template-columns:1fr}
   .alur{grid-template-columns:1fr}.alur li+li{padding-top:18px}.alur li+li::before{left:32px;top:-10px;rotate:135deg}
   #fungsi,#cara-kerja,.uji{padding-bottom:80px}
 }
@@ -90,3 +90,4 @@ p,dd,li{text-wrap:pretty}
 .baris .teks{white-space:pre-wrap;line-height:1.5}
 @media(max-width:560px){.pembuka .layar img{aspect-ratio:1/1.05;object-fit:cover;object-position:0 0}}
 @media(pointer:coarse){.tombol,.baris button{min-height:44px}nav a{padding-block:13px}}
+.subjudul{font-size:24px;margin:44px 0 10px}.butuh{margin-top:22px}.butuh .baris{margin-top:10px}.langkah{margin-top:0}
