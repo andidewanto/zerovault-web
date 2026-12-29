@@ -91,3 +91,8 @@ p,dd,li{text-wrap:pretty}
 @media(max-width:560px){.pembuka .layar img{aspect-ratio:1/1.05;object-fit:cover;object-position:0 0}}
 @media(pointer:coarse){.tombol,.baris button{min-height:44px}nav a{padding-block:13px}}
 .subjudul{font-size:24px;margin:44px 0 10px}.butuh{margin-top:22px}.butuh .baris{margin-top:10px}.langkah{margin-top:0}
+.edisi{border:0;padding:0;margin:0 0 22px}.edisi legend{padding:0;margin-bottom:8px}
+.edisi label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid rgb(255 255 255/.35);border-radius:10px;cursor:pointer}
+.edisi label:has(:checked){border-color:#fff;background:rgb(255 255 255/.12)}
+.edisi input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--muda)}.edisi b{display:block;font-weight:400;font-size:1.15em}
+.js span[data-untuk].tampil{display:inline}

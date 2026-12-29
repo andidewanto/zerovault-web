@@ -29,11 +29,14 @@ pakaiOs(/Macintosh/.test(ua) ? 'mac' : /Linux/.test(ua) && !/Android/.test(ua) ?
 
 // Unduhan: isi berkas = garam (16) + iv (12) + ZIP terenkripsi AES-256-GCM
 const form = $('#buka'), sandi = $('#sandi'), status = $('#status'), kirim = $('[type=submit]', form), lihat = $('.lihat');
-let info;
+const edisi = () => form.elements.edisi.value;
+let info, tulisInfo = () => {};
+$$('[name=edisi]', form).forEach((r) => r.onchange = () => { tulisInfo(); status.textContent = ''; });
 fetch('unduhan/info.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : Promise.reject()).then((d) => {
   info = d;
   const tanggal = new Date(d.tanggal + 'T00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-  $('#info').textContent = `Versi ${tanggal}, ukuran ${Math.round(d.ukuran / 1024)} KB.`;
+  tulisInfo = () => { $('#info').textContent = `Versi ${tanggal}, ukuran ${Math.round(d.edisi[edisi()].ukuran / 1048576)} MB.`; };
+  tulisInfo();
 }).catch(() => {});
 lihat.onclick = () => {
   const buka = sandi.type === 'password';
@@ -42,9 +45,10 @@ lihat.onclick = () => {
 form.onsubmit = async (e) => {
   e.preventDefault();
   if (!crypto.subtle) { status.textContent = 'Browser ini tidak bisa membuka file terkunci. Buka tautan ini di Chrome, Edge, Firefox, atau Safari terbaru.'; return; }
+  const versi = edisi(), nama = `zerovault-${versi}.zip`;
   kirim.disabled = true; status.textContent = 'Mengambil file…';
   try {
-    const r = await fetch('unduhan/zerovault.enc?v=' + (info?.versi ?? ''));
+    const r = await fetch(`unduhan/zerovault-${versi}.enc?v=${info?.edisi[versi].versi ?? ''}`);
     if (!r.ok) { throw new Error('ambil'); }
     const isi = new Uint8Array(await r.arrayBuffer());
     status.textContent = 'Memeriksa kata sandi…';
@@ -54,9 +58,9 @@ form.onsubmit = async (e) => {
     try { zip = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: isi.slice(16, 28) }, kunci, isi.slice(28)); }
     catch { status.textContent = 'Kata sandi salah. Cek huruf besar, tanda baca, dan spasinya, lalu coba lagi.'; sandi.focus(); sandi.select(); return; }
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([zip], { type: 'application/zip' })); a.download = 'zerovault.zip';
+    a.href = URL.createObjectURL(new Blob([zip], { type: 'application/zip' })); a.download = nama;
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-    status.textContent = 'Terbuka. zerovault.zip sedang disimpan ke folder unduhanmu.';
+    status.textContent = `Terbuka. ${nama} sedang disimpan ke folder unduhanmu.`;
   } catch { status.textContent = 'File tidak bisa diambil. Cek koneksi internetmu, lalu coba lagi.'; }
   finally { kirim.disabled = false; }
 };

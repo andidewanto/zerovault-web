@@ -70,7 +70,7 @@
 <section id="fungsi" class="lebar">
   <h2>Coba tanyakan ini ke asistenmu</h2>
   <dl class="fungsi">
-    <div><dt>“Folder proyek undangan ada di mana?”</dt><dd>ZeroVault mengenali proyek dari folder, repo git, serta riwayat Claude Code, Codex, Kilo, dan Cursor. Jawabannya memuat lokasi, teknologi, dan tanggal terakhir dikerjakan.</dd></div>
+    <div><dt>“Folder proyek undangan ada di mana?”</dt><dd>Versi Lengkap mengenali proyek dari folder, repo git, serta riwayat Claude Code, Codex, Kilo, dan Cursor. Di versi Lite, asisten mendaftarkan proyek saat kamu minta mencatat.</dd></div>
     <div><dt>“Catat progres hari ini.”</dt><dd>Asisten menulis ringkasan, progres, atau langkah berikutnya di proyek yang tepat. Kalau asisten mengubah atau menghapus catatan, isi lamanya tersimpan dan bisa kamu lihat lagi.</dd></div>
     <div><dt>“Baca aturan kerjaku dulu.”</dt><dd>SkillAI menyimpan satu instruksi untuk semua asisten. AI boleh mengusulkan perubahan, tetapi baru berlaku setelah kamu setujui. Ada contoh yang tinggal kamu sesuaikan.</dd></div>
     <div><dt>“Pernah simpan library untuk PDF?”</dt><dd>Library menampung repo, tool, dan referensi yang pernah kamu anggap berguna.</dd></div>
@@ -81,7 +81,7 @@
 <section id="cara-kerja" class="lebar">
   <h2>Cara kerjanya</h2>
   <ol class="alur">
-    <li><h3>Memindai proyek</h3><p>ZeroVault membaca folder, repo git, dan riwayat aplikasi AI tanpa mengubah file proyekmu.</p></li>
+    <li><h3>Mengumpulkan proyek</h3><p>Di Lite, asisten yang mendaftarkannya. Versi Lengkap menemukannya dari folder, repo git, dan riwayat aplikasi AI tanpa mengubah filemu.</p></li>
     <li><h3>Menyimpan di komputermu</h3><p>Daftar proyek dan catatan masuk ke satu database SQLite.</p></li>
     <li><h3>Menyambungkan asisten</h3><p>Asisten membaca dan menulis catatan lewat MCP, standar yang menghubungkan AI dengan alat dan data.</p></li>
   </ol>
@@ -96,11 +96,16 @@
   <div class="lebar">
     <div>
       <h2>Unduh ZeroVault</h2>
-      <p class="besar">Masukkan kata sandi dari grup WhatsApp tempat tautan ini dibagikan.</p>
+      <p class="besar">Pilih versinya, lalu masukkan kata sandi dari grup WhatsApp tempat tautan ini dibagikan. Kata sandinya sama untuk keduanya.</p>
       <p class="kecil" id="info"></p>
     </div>
     <div>
       <form id="buka">
+        <fieldset class="edisi">
+          <legend>Pilih versi</legend>
+          <label><input type="radio" name="edisi" value="lite" checked><span><b>Lite</b> Catatan bersama antar-AI. Tidak perlu memasang program lain.</span></label>
+          <label><input type="radio" name="edisi" value="lengkap"><span><b>Lengkap</b> Ditambah pencarian proyek otomatis di komputermu. Perlu Python.</span></label>
+        </fieldset>
         <label for="sandi">Kata sandi unduhan</label>
         <div class="isian">
           <input id="sandi" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
@@ -121,22 +126,16 @@
     <button type="button" data-os="mac" aria-pressed="false">macOS</button>
     <button type="button" data-os="linux" aria-pressed="false">Linux</button>
   </div>
-  <h3 class="subjudul">Program yang dibutuhkan</h3>
-  <p>PHP, Composer, Python, dan Git gratis. Pasang dulu sebelum mulai, dan pastikan komputermu tersambung ke internet saat pemasangan.</p>
+  <h3 class="subjudul">Yang dibutuhkan</h3>
   <dl class="fungsi butuh">
-    <div><dt>PHP 8.3 atau lebih baru, dan Composer</dt><dd>
-      <p data-untuk="windows"><a href="https://herd.laravel.com/windows">Unduh Laravel Herd untuk Windows</a>. Sudah berisi PHP dan Composer.</p>
-      <p data-untuk="mac"><a href="https://herd.laravel.com">Unduh Laravel Herd untuk macOS</a>. Sudah berisi PHP dan Composer.</p>
-      <p data-untuk="linux">Pasang PHP dari distromu beserta ekstensi SQLite, mbstring, curl, XML, dan sodium. Lalu <a href="https://getcomposer.org/download/">unduh Composer</a>.</p>
-    </dd></div>
-    <div><dt>Python 3.9 atau lebih baru</dt><dd>
-      <p data-untuk="windows"><a href="https://www.python.org/downloads/">Unduh Python</a>. Di pemasangnya, centang “Add to PATH”.</p>
-      <p data-untuk="mac"><a href="https://www.python.org/downloads/">Unduh Python</a>, atau jalankan perintah ini:</p>
-      <pre data-untuk="mac"><code>xcode-select --install</code></pre>
-      <p data-untuk="linux">Biasanya sudah ada. Kalau belum, pasang dari distromu atau <a href="https://www.python.org/downloads/">unduh Python</a>.</p>
+    <div><dt>Lite</dt><dd><p>Cukup asisten AI dan internet saat pemasangan. PHP yang dibutuhkan ZeroVault diambil otomatis ke foldernya sendiri (<span data-untuk="windows">sekitar 34 MB</span><span data-untuk="mac">sekitar 14 MB</span><span data-untuk="linux">sekitar 14 MB</span>), kecuali komputermu sudah punya.</p></dd></div>
+    <div><dt>Lengkap</dt><dd>
+      <p data-untuk="windows">Seperti Lite, ditambah <a href="https://www.python.org/downloads/">Python 3.9 atau lebih baru</a>. Di pemasangnya, centang “Add to PATH”.</p>
+      <p data-untuk="mac">Seperti Lite, ditambah <a href="https://www.python.org/downloads/">Python 3.9 atau lebih baru</a>. Xcode tidak diperlukan.</p>
+      <p data-untuk="linux">Seperti Lite, ditambah Python 3.9 atau lebih baru. Biasanya sudah ada di distromu.</p>
+      <p>Kalau ingin riwayat commit ikut tampil, pasang juga <a href="https://git-scm.com/downloads">Git</a>.</p>
     </dd></div>
     <div><dt>Asisten AI</dt><dd><p>Salah satu saja cukup: <a href="https://claude.com/product/claude-code">Claude Code</a>, <a href="https://claude.com/download">Claude Desktop</a>, <a href="https://developers.openai.com/codex/cli">Codex</a>, atau <a href="https://cursor.com/download">Cursor</a>. Biaya langganannya mengikuti layanan masing-masing.</p></dd></div>
-    <div><dt>Git (tidak wajib)</dt><dd><p><a href="https://git-scm.com/downloads">Unduh Git</a> kalau kamu ingin riwayat commit ikut tampil.</p></dd></div>
   </dl>
   <h3 class="subjudul">Langkah pemasangan</h3>
   <ol class="langkah">
@@ -149,18 +148,24 @@
     </li>
     <li>
       <h3>Jalankan pemasang</h3>
-      <pre><code>php install.php</code></pre>
-      <p>Pemasang menanyakan zona waktu, folder proyek, dan akun untuk masuk. Buat kata sandi baru; akunnya hanya ada di komputermu.</p>
+      <pre data-untuk="windows"><code>.\zerovault.cmd</code></pre>
+      <pre data-untuk="mac"><code>sh zerovault.sh</code></pre>
+      <pre data-untuk="linux"><code>sh zerovault.sh</code></pre>
+      <p>Pemasang menanyakan zona waktu dan akun untuk masuk; di versi Lengkap juga folder proyekmu. Buat kata sandi baru; akunnya hanya ada di komputermu.</p>
     </li>
     <li>
       <h3>Sambungkan asisten AI</h3>
-      <pre><code>php artisan vault:connect</code></pre>
-      <p>Salin setelan yang muncul ke Claude Code, Codex, Claude Desktop, atau Cursor, lalu buka ulang aplikasinya.</p>
+      <p>Setelan sambungannya muncul di akhir pemasangan. Salin ke Claude Code, Codex, Claude Desktop, atau Cursor, lalu buka ulang aplikasinya. Untuk menampilkannya lagi:</p>
+      <pre data-untuk="windows"><code>.\zerovault.cmd connect</code></pre>
+      <pre data-untuk="mac"><code>sh zerovault.sh connect</code></pre>
+      <pre data-untuk="linux"><code>sh zerovault.sh connect</code></pre>
     </li>
     <li>
       <h3>Buka ZeroVault</h3>
-      <pre><code>php artisan vault:open</code></pre>
-      <p>Halamannya terbuka di <code>http://127.0.0.1:8765</code>. Untuk memastikan sambungannya, tanya asistenmu: “Proyek apa yang terakhir kukerjakan?”</p>
+      <pre data-untuk="windows"><code>.\zerovault.cmd open</code></pre>
+      <pre data-untuk="mac"><code>sh zerovault.sh open</code></pre>
+      <pre data-untuk="linux"><code>sh zerovault.sh open</code></pre>
+      <p>Halamannya terbuka di <code>http://127.0.0.1:8765</code>. Di versi Lite daftarnya masih kosong. Isi dari asistenmu: “Simpan proyek ini ke ZeroVault dan catat sampai mana.”</p>
     </li>
     <li>
       <h3>Minta asisten rajin mencatat</h3>
@@ -176,7 +181,7 @@
   <h3>Yang belum bisa</h3>
   <ul>
     <li>Tersambung langsung ke claude.ai dan ChatGPT versi web, karena keduanya tidak bisa menjangkau komputermu.</li>
-    <li>Membaca sesi AI di dalam WSL dari Windows.</li>
+    <li>Membaca sesi AI di dalam WSL dari Windows (versi Lengkap).</li>
     <li>Tampilan web berbahasa Indonesia. Untuk sekarang masih bahasa Inggris.</li>
   </ul>
 </section>
