@@ -2,8 +2,8 @@ document.documentElement.classList.add('js');
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const pilih = (tombol) => $$('button', tombol.parentElement).forEach((b) => b.setAttribute('aria-pressed', b === tombol));
 
-// Contoh di pembuka
-$$('.contoh .pilih button').forEach((b) => b.onclick = () => { pilih(b); $('#siapa').textContent = b.textContent; });
+// Contoh obrolan
+$$('.obrolan .pilih button').forEach((b) => b.onclick = () => { pilih(b); $('#siapa').textContent = b.textContent; });
 
 // Petunjuk per sistem operasi
 const pakaiOs = (os) => {

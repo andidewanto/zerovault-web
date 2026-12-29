@@ -3,13 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ZeroVault: satu ingatan untuk semua asisten AI</title>
-<meta name="description" content="Mendata proyek di komputermu dan menyimpan catatan kerja yang bisa dibaca Claude, Codex, dan Cursor lewat MCP. Gratis.">
+<title>ZeroVault: catatan proyek untuk semua asisten AI</title>
+<meta name="description" content="Pindah dari Claude ke Codex atau Cursor tanpa menjelaskan ulang proyekmu. ZeroVault gratis dan berjalan di komputermu sendiri.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#cfddd4">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="ZeroVault">
-<meta property="og:description" content="Satu ingatan untuk semua asisten AI di komputermu. Gratis untuk Windows, macOS, dan Linux.">
-<meta property="og:image" content="https://andidewanto.github.io/zerovault-web/pratinjau.png">
+<meta property="og:description" content="Pindah asisten AI tanpa menjelaskan ulang proyekmu. Gratis untuk Windows, macOS, dan Linux.">
+<meta property="og:image" content="https://andidewanto.github.io/zerovault-web/gambar/pratinjau.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://andidewanto.github.io/zerovault-web/">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,62 +27,76 @@
   <nav aria-label="Bagian halaman">
     <a href="#fungsi">Fungsi</a>
     <a href="#cara-kerja">Cara kerja</a>
-    <a href="#pasang">Pemasangan</a>
+    <a href="#pasang">Cara memasang</a>
   </nav>
 </header>
 
 <main id="isi">
-<section class="pembuka lebar">
-  <div>
-    <h1>Satu ingatan untuk semua asisten AI-mu</h1>
-    <p class="besar">ZeroVault mendata proyek di komputermu dan menyimpan catatan kerjanya. Claude, Codex, dan Cursor membaca catatan yang sama, jadi kamu tidak perlu menjelaskan ulang setiap pindah asisten.</p>
-    <p class="aksi"><a class="tombol" href="#unduh">Unduh ZeroVault</a> <a href="#pasang">Lihat cara memasang</a></p>
-    <p class="kecil">Gratis untuk Windows, macOS, dan Linux. Lisensi MIT.</p>
-  </div>
-  <figure class="contoh">
-    <figcaption>Contoh: lanjutkan proyek dari asisten mana pun</figcaption>
-    <div class="pilih" role="group" aria-label="Pilih asisten">
-      <button type="button" aria-pressed="true">Codex</button>
-      <button type="button" aria-pressed="false">Claude</button>
-      <button type="button" aria-pressed="false">Cursor</button>
+<section class="pembuka">
+  <div class="lebar">
+    <h1>Pindah dari Claude ke Codex tanpa menjelaskan ulang proyekmu</h1>
+    <div class="samping">
+      <p class="besar">ZeroVault mencatat folder, progres, dan langkah berikutnya dari setiap proyek di komputermu. Claude, Codex, dan Cursor membaca catatan yang sama.</p>
+      <p class="aksi"><a class="tombol" href="#unduh">Unduh ZeroVault</a> <a href="#pasang">Lihat cara memasang</a></p>
+      <p class="kecil">Gratis untuk Windows, macOS, dan Linux.</p>
     </div>
-    <p class="tanya">Proyek toko kopi terakhir sampai mana?</p>
-    <div class="jawab" aria-live="polite"><b id="siapa">Codex</b><p>Halaman kasir sudah selesai dan stok sudah tersambung. Berikutnya cetak struk. Foldernya di <code>D:/Kerja/toko-kopi</code>.</p></div>
-    <div class="catatan"><b>Catatan di ZeroVault</b><p>Kasir selesai, stok tersambung. Berikutnya: cetak struk.</p><small>Ditulis Claude Code, 12 Desember</small></div>
+  </div>
+  <figure class="layar lebar">
+    <img src="gambar/dasbor.jpg" width="1900" height="1282" alt="Dasbor ZeroVault dengan grafik kegiatan setahun, teknologi yang paling sering dipakai, dan kartu proyek yang terakhir dikerjakan">
+    <figcaption>Dasbor ZeroVault dengan proyek contoh</figcaption>
+  </figure>
+</section>
+
+<section class="lebar serah">
+  <div>
+    <h2>Claude mencatat, Codex melanjutkan</h2>
+    <p class="besar">Setelah kamu beri instruksi mencatat, asisten menulis apa yang berubah dan apa yang tersisa. Asisten berikutnya mulai dari catatan itu.</p>
+    <div class="obrolan">
+      <div class="pilih" role="group" aria-label="Pilih asisten yang ditanya">
+        <button type="button" aria-pressed="true">Codex</button>
+        <button type="button" aria-pressed="false">Claude</button>
+        <button type="button" aria-pressed="false">Cursor</button>
+      </div>
+      <p class="tanya">Kasir toko kopi terakhir sampai mana?</p>
+      <div class="jawab" aria-live="polite"><b id="siapa">Codex</b><p>Halaman kasir selesai dan stok sudah tersambung. Berikutnya cetak struk ke printer termal 58 mm.</p></div>
+    </div>
+  </div>
+  <figure class="layar">
+    <img src="gambar/catatan.jpg" width="1236" height="1115" loading="lazy" alt="Rincian proyek di ZeroVault: catatan dari Codex dan Claude, daftar sesi AI, dan riwayat commit">
+    <figcaption>Catatan yang dibaca asisten sebelum menjawab</figcaption>
   </figure>
 </section>
 
 <section id="fungsi" class="lebar">
-  <h2>Yang bisa kamu tanyakan ke asistenmu</h2>
+  <h2>Coba tanyakan ini ke asistenmu</h2>
   <dl class="fungsi">
-    <div><dt>“Folder proyek undangan itu di mana?”</dt><dd>Proyek didata dari folder, repo git, serta riwayat Claude Code, Codex, Kilo, dan Cursor. Lengkap dengan teknologi dan tanggal terakhir dikerjakan.</dd></div>
-    <div><dt>“Lanjutkan yang kemarin.”</dt><dd>Setiap proyek punya ringkasan, catatan progres, dan langkah berikutnya. Kamu dan asisten AI sama-sama bisa mengisinya.</dd></div>
-    <div><dt>“Ikuti aturan kerja saya.”</dt><dd>SkillAI menyimpan satu instruksi untuk semua asisten. Usulan perubahan dari AI baru berlaku setelah kamu setujui.</dd></div>
-    <div><dt>“Ada library buat bikin PDF?”</dt><dd>Library menyimpan repo, tool, dan referensi pilihanmu, supaya asisten mengecek koleksimu dulu.</dd></div>
-    <div><dt>“Simpan ide ini dulu.”</dt><dd>Ideas menampung gagasan yang belum jadi proyek, beserta teknologi yang terpikir.</dd></div>
+    <div><dt>“Folder proyek undangan ada di mana?”</dt><dd>ZeroVault mengenali proyek dari folder, repo git, serta riwayat Claude Code, Codex, Kilo, dan Cursor. Jawabannya memuat lokasi, teknologi, dan tanggal terakhir dikerjakan.</dd></div>
+    <div><dt>“Catat progres hari ini.”</dt><dd>Asisten menulis ringkasan, progres, atau langkah berikutnya di proyek yang tepat. Kamu bisa mengubah dan menghapusnya.</dd></div>
+    <div><dt>“Baca aturan kerjaku dulu.”</dt><dd>SkillAI menyimpan satu instruksi untuk semua asisten. AI boleh mengusulkan perubahan, tetapi baru berlaku setelah kamu setujui.</dd></div>
+    <div><dt>“Pernah simpan library untuk PDF?”</dt><dd>Library menampung repo, tool, dan referensi yang pernah kamu anggap berguna.</dd></div>
+    <div><dt>“Simpan ide ini, belum mau kukerjakan.”</dt><dd>Ideas menyimpan gagasan beserta teknologi yang terpikir, terpisah dari proyek yang sudah jalan.</dd></div>
   </dl>
 </section>
 
 <section id="cara-kerja" class="lebar">
   <h2>Cara kerjanya</h2>
   <ol class="alur">
-    <li><h3>Pindai</h3><p>Pemindai membaca folder, repo git, dan riwayat aplikasi AI. File proyekmu tidak diubah.</p></li>
-    <li><h3>Simpan</h3><p>Hasil dan catatannya masuk ke satu database SQLite di komputermu.</p></li>
-    <li><h3>Sambungkan</h3><p>Setiap asisten terhubung lewat MCP, standar terbuka untuk memberi AI akses ke alat dan data.</p></li>
+    <li><h3>Memindai proyek</h3><p>ZeroVault membaca folder, repo git, dan riwayat aplikasi AI tanpa mengubah file proyekmu.</p></li>
+    <li><h3>Menyimpan di komputermu</h3><p>Daftar proyek dan catatan masuk ke satu database SQLite.</p></li>
+    <li><h3>Menyambungkan asisten</h3><p>Asisten membaca dan menulis catatan lewat MCP, standar yang menghubungkan AI dengan alat dan data.</p></li>
   </ol>
-  <div class="prinsip">
-    <h3>Kenapa dibuat begini</h3>
-    <p><b>Datanya di komputermu.</b> ZeroVault tidak mengirim apa pun ke server. Namun, asisten yang kamu sambungkan tetap mengirim apa yang dibacanya ke penyedianya, sama seperti saat membaca file biasa.</p>
-    <p><b>Tidak terikat satu AI.</b> Catatan tetap milikmu walau besok kamu ganti asisten.</p>
-    <p><b>Halaman web hanya untukmu.</b> Tampilannya dibuka di alamat lokal dan meminta kata sandi. Asisten tetap bisa bekerja walau halaman itu ditutup.</p>
-  </div>
+  <dl class="fungsi alasan">
+    <div><dt>Apakah dataku dikirim ke internet?</dt><dd>ZeroVault tidak mengirim datamu ke mana pun. Asisten yang kamu sambungkan tetap mengirim catatan yang dibacanya ke penyedianya, sama seperti saat ia membaca file di komputermu.</dd></div>
+    <div><dt>Kalau nanti ganti asisten?</dt><dd>Sambungkan asisten yang baru. Catatan lama tetap ada karena tidak disimpan di akun Claude atau ChatGPT.</dd></div>
+    <div><dt>Harus selalu dibuka?</dt><dd>Tidak. Asisten tetap bisa membaca catatan saat halaman ZeroVault ditutup.</dd></div>
+  </dl>
 </section>
 
 <section id="unduh" class="brankas">
   <div class="lebar">
     <div>
       <h2>Unduh ZeroVault</h2>
-      <p class="besar">File ZIP-nya terkunci. Kata sandinya ada di grup WhatsApp tempat kamu menerima tautan ini.</p>
+      <p class="besar">Masukkan kata sandi dari grup WhatsApp tempat tautan ini dibagikan.</p>
       <form id="buka">
         <label for="sandi">Kata sandi unduhan</label>
         <div class="isian">
@@ -90,7 +107,7 @@
         <p id="status" role="status"></p>
       </form>
       <p class="kecil" id="info"></p>
-      <p class="kecil ponsel">Sedang di ponsel? ZeroVault dipasang di komputer, jadi buka tautan ini di sana.</p>
+      <p class="kecil ponsel">ZeroVault dipasang di komputer. Kalau kamu membaca ini di ponsel, buka tautannya dari komputer.</p>
     </div>
     <svg class="pintu" viewBox="0 0 320 320" aria-hidden="true">
       <circle cx="160" cy="160" r="150" class="p1"/><circle cx="160" cy="160" r="118" class="p2"/>
@@ -101,7 +118,7 @@
 </section>
 
 <section id="pasang" class="lebar">
-  <h2>Pemasangan</h2>
+  <h2>Cara memasang</h2>
   <div class="pilih os" role="group" aria-label="Pilih sistem operasi">
     <button type="button" data-os="windows" aria-pressed="true">Windows</button>
     <button type="button" data-os="mac" aria-pressed="false">macOS</button>
@@ -117,7 +134,7 @@
     </li>
     <li>
       <h3>Ekstrak ZIP dan buka terminal di foldernya</h3>
-      <p><a href="#unduh">Unduh ZIP-nya</a>, lalu ekstrak ke tempat yang tidak akan dipindah.</p>
+      <p><a href="#unduh">Unduh ZIP-nya</a>, lalu ekstrak ke folder yang tidak akan kamu pindahkan.</p>
       <p data-untuk="windows">Buka folder <code>zerovault</code>, klik kanan di area kosong, lalu pilih “Open in Terminal”.</p>
       <p data-untuk="mac">Buka Terminal, ketik <code>cd</code> dan spasi, seret folder <code>zerovault</code> ke jendelanya, lalu tekan Enter.</p>
       <p data-untuk="linux">Buka terminal, lalu masuk ke folder <code>zerovault</code> dengan <code>cd</code>.</p>
@@ -125,7 +142,7 @@
     <li>
       <h3>Jalankan pemasang</h3>
       <pre><code>php install.php</code></pre>
-      <p>Isi zona waktu, folder tempat proyekmu, serta email dan kata sandi baru untuk masuk. Akun ini hanya ada di komputermu.</p>
+      <p>Pemasang menanyakan zona waktu, folder proyek, dan akun untuk masuk. Buat kata sandi baru; akunnya hanya ada di komputermu.</p>
     </li>
     <li>
       <h3>Sambungkan asisten AI</h3>
@@ -135,20 +152,25 @@
     <li>
       <h3>Buka ZeroVault</h3>
       <pre><code>php artisan vault:open</code></pre>
-      <p>Halamannya terbuka di <code>http://127.0.0.1:8765</code>. Setelah itu, coba tanya asistenmu: “Proyek apa yang terakhir saya kerjakan?”</p>
+      <p>Halamannya terbuka di <code>http://127.0.0.1:8765</code>. Untuk memastikan sambungannya, tanya asistenmu: “Proyek apa yang terakhir kukerjakan?”</p>
+    </li>
+    <li>
+      <h3>Minta asisten rajin mencatat</h3>
+      <p>Tempel instruksi ini ke <code>CLAUDE.md</code>, <code>AGENTS.md</code>, atau kolom instruksi di aplikasi asistenmu:</p>
+      <pre class="teks"><code>Di awal pekerjaan proyek, baca get_skillai dan cari proyeknya di ZeroVault (search, lalu fetch). Setelah satu pekerjaan selesai, tambahkan catatan progres dengan add_note: apa yang dikerjakan, alasannya, lokasinya, dan apa yang belum diperiksa. Jangan pernah mencatat kata sandi atau token.</code></pre>
     </li>
   </ol>
 </section>
 
 <section class="lebar uji">
-  <h2>Ini masih versi uji coba</h2>
-  <p>Pemasangan dan semua tes otomatis lolos di Windows, macOS, dan Ubuntu. Yang belum teruji adalah pemakaian sehari-hari di laptop Windows, dan di situlah bantuanmu paling berguna.</p>
+  <h2>Bantu uji versi pertama</h2>
+  <p class="besar">Pemasangan sudah lolos tes otomatis di Windows, macOS, dan Ubuntu, tetapi belum dipakai sehari-hari di laptop Windows. Kalau ada yang macet, kirim tangkapan layarnya ke grup dan tutupi data pribadi serta token.</p>
+  <h3>Yang belum bisa</h3>
   <ul>
-    <li>claude.ai dan ChatGPT versi web belum bisa langsung tersambung, karena keduanya tidak bisa menjangkau komputermu.</li>
-    <li>Sesi AI di dalam WSL tidak terbaca dari Windows.</li>
-    <li>Tampilan webnya masih berbahasa Inggris.</li>
+    <li>Tersambung langsung ke claude.ai dan ChatGPT versi web, karena keduanya tidak bisa menjangkau komputermu.</li>
+    <li>Membaca sesi AI di dalam WSL dari Windows.</li>
+    <li>Tampilan web berbahasa Indonesia. Untuk sekarang masih bahasa Inggris.</li>
   </ul>
-  <p>Ada yang macet? Kirim tangkapan layar dan langkah terakhirmu ke grup. Tutupi dulu data pribadi dan token.</p>
 </section>
 </main>
 <footer class="lebar"><p>ZeroVault dibuat oleh Andi Dewanto dan dibagikan gratis dengan <a href="LICENSE">lisensi MIT</a>.</p></footer>
